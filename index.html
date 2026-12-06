@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>バイコ・ラスト・カウント — 雲を割る最終便 —</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <div id="vnViewport">
+    <div id="vnStage" data-theme="midnight" role="application" aria-label="バイコ・ラスト・カウント — 雲を割る最終便 —">
+      <div id="vnBgLayer" class="vn-layer"></div>
+      <div id="vnSpriteLayer" class="vn-layer"></div>
+      <div id="vnClickArea" aria-label="次へ進む"></div>
+      <div id="vnFadeCurtain" class="vn-layer"></div>
+
+      <div id="vnTopHud">
+        <span id="vnModePill" class="vn-mode-pill hidden">AUTO</span>
+        <button id="vnRotateBtn" class="vn-hud-btn hidden" type="button" title="縦画面／横画面切替">↻ 縦表示</button>
+        <button id="vnMuteBtn" class="vn-hud-btn" type="button" title="音声のオン／オフ">🔊 音声</button>
+        <button id="vnFsBtn" class="vn-hud-btn" type="button" title="フルスクリーン切替（F）">⛶ 全画面</button>
+      </div>
+
+      <div id="vnNvlBox" class="hidden"></div>
+
+      <div id="vnDialogueWrap" class="hidden">
+        <div id="vnNameBox" class="hidden"></div>
+        <div id="vnTextBox">
+          <div id="vnDialogueText"></div>
+          <span id="vnNextIndicator" class="hidden">▼</span>
+          <div id="vnQuickMenu" role="toolbar" aria-label="クイックメニュー">
+            <button id="vnQmBack" class="vn-qm-btn" type="button">戻る</button>
+            <button id="vnQmLog" class="vn-qm-btn" type="button">履歴</button>
+            <button id="vnQmSkip" class="vn-qm-btn" type="button">スキップ</button>
+            <button id="vnQmAuto" class="vn-qm-btn" type="button">オート</button>
+            <button id="vnQmSave" class="vn-qm-btn" type="button">セーブ</button>
+            <button id="vnQmLoad" class="vn-qm-btn" type="button">ロード</button>
+            <button id="vnQmQSave" class="vn-qm-btn" type="button">Qセーブ</button>
+            <button id="vnQmQLoad" class="vn-qm-btn" type="button">Qロード</button>
+            <button id="vnQmConfig" class="vn-qm-btn" type="button">設定</button>
+            <button id="vnQmTitle" class="vn-qm-btn" type="button">タイトル</button>
+            <button id="vnQmQuit" class="vn-qm-btn" type="button">終了</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnChoicesWrap" class="hidden"></div>
+
+      <div id="vnInputWrap" class="hidden">
+        <div class="vn-input-card">
+          <div id="vnInputPrompt">入力してください</div>
+          <input id="vnInputField" type="text" maxlength="64">
+          <button id="vnInputOk" type="button">決定</button>
+        </div>
+      </div>
+
+      <div id="vnMovieLayer" class="vn-layer hidden">
+        <video id="vnMovieVideo" playsinline preload="auto"></video>
+        <button id="vnMovieSkipBtn" type="button">クリック / Space / Esc でスキップ  &gt;&gt;</button>
+      </div>
+
+      <div id="vnCreditsLayer" class="vn-layer hidden">
+        <img id="vnCreditsBg" class="hidden" alt="">
+        <div id="vnCreditsScroll"></div>
+        <button id="vnCreditsSkipBtn" type="button">クリック / Space / Esc でスキップ  &gt;&gt;</button>
+      </div>
+
+      <div id="vnTitleScreen">
+        <img id="vnTitleBg" class="hidden" alt="">
+        <video id="vnTitleVideo" class="hidden" muted loop playsinline autoplay></video>
+        <div class="vn-title-scrim"></div>
+        <img id="vnTitleChara" class="vn-title-chara hidden" alt="">
+        <canvas id="vnTitleFx" class="vn-title-fx hidden" aria-hidden="true"></canvas>
+        <div class="vn-title-header">
+          <h1 id="vnTitleName">バイコ・ラスト・カウント — 雲を割る最終便 —</h1>
+          <div id="vnTitleVersion"></div>
+          <div id="vnTitleAbout" class="hidden"></div>
+        </div>
+        <div class="vn-title-menu">
+          <button id="vnTitleStart" class="vn-title-btn primary" type="button">▶ はじめから</button>
+          <button id="vnTitleContinue" class="vn-title-btn" type="button" disabled>↻ つづきから</button>
+          <button id="vnTitleConfig" class="vn-title-btn" type="button">⚙ 設定</button>
+          <button id="vnTitleAboutBtn" class="vn-title-btn" type="button">ℹ 作品・操作について</button>
+          <button id="vnTitleQuit" class="vn-title-btn" type="button">⏻ 終了</button>
+        </div>
+        <div class="vn-title-footer">
+          <div id="vnTitleLangBar" class="vn-title-lang-bar hidden" role="group" aria-label="Language"></div>
+          <span>Click / Tap / Space で進行 · HTML5 Browser Edition</span>
+        </div>
+        <div id="vnAudioGate" class="hidden" role="button" tabindex="0" aria-label="クリックして開始（音声が流れます）">
+          <div class="vn-gate-card">
+            <div id="vnGateTitle" class="vn-gate-title">バイコ・ラスト・カウント — 雲を割る最終便 —</div>
+            <div class="vn-gate-prompt">▶ CLICK / TAP TO START</div>
+            <div class="vn-gate-note">🔊 音声が流れます（クリック・タップ・Enter で開始）</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnSaveModal" class="vn-modal hidden" role="dialog" aria-modal="true">
+        <div class="vn-modal-card">
+          <div class="vn-modal-head">
+            <h2 id="vnSaveModalTitle">セーブ</h2>
+            <button class="vn-close-btn" type="button" data-close-modal>閉じる</button>
+          </div>
+          <div class="vn-modal-body">
+            <div id="vnSlotGrid" class="vn-slot-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnConfigModal" class="vn-modal hidden" role="dialog" aria-modal="true">
+        <div class="vn-modal-card">
+          <div class="vn-modal-head">
+            <h2 id="vnConfigModalTitle">設定</h2>
+            <button class="vn-close-btn" type="button" data-close-modal>閉じる</button>
+          </div>
+          <div class="vn-modal-body">
+            <div class="vn-cfg-list">
+              <div class="vn-cfg-row hidden" id="vnCfgTextLangRow" data-pref-sec="text_language">
+                <label id="vnCfgTextLangLbl" for="vnCfgTextLang">表示言語</label>
+                <select id="vnCfgTextLang" class="vn-cfg-select"></select>
+                <span class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row hidden" id="vnCfgVoiceLangRow" data-pref-sec="voice_language">
+                <label id="vnCfgVoiceLangLbl" for="vnCfgVoiceLang">音声言語</label>
+                <select id="vnCfgVoiceLang" class="vn-cfg-select"></select>
+                <span class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row" data-pref-sec="text_speed">
+                <label id="vnCfgTextSpeedLbl" for="vnCfgTextSpeed">文字表示速度</label>
+                <input id="vnCfgTextSpeed" type="range" min="0" max="120" step="6">
+                <span id="vnCfgTextSpeedVal" class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row" data-pref-sec="auto_speed">
+                <label id="vnCfgAutoWaitLbl" for="vnCfgAutoWait">オート待ち時間</label>
+                <input id="vnCfgAutoWait" type="range" min="400" max="4000" step="200">
+                <span id="vnCfgAutoWaitVal" class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row" data-pref-sec="volume_bgm">
+                <label id="vnCfgBgmLbl" for="vnCfgBgm">BGM 音量</label>
+                <input id="vnCfgBgm" type="range" min="0" max="1" step="0.05">
+                <span id="vnCfgBgmVal" class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row" data-pref-sec="volume_sfx">
+                <label id="vnCfgSeLbl" for="vnCfgSe">効果音 音量</label>
+                <input id="vnCfgSe" type="range" min="0" max="1" step="0.05">
+                <span id="vnCfgSeVal" class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row" data-pref-sec="volume_voice">
+                <label id="vnCfgVoiceLbl" for="vnCfgVoice">ボイス 音量</label>
+                <input id="vnCfgVoice" type="range" min="0" max="1" step="0.05">
+                <span id="vnCfgVoiceVal" class="vn-cfg-val"></span>
+              </div>
+              <div class="vn-cfg-row" data-pref-sec="skip_options">
+                <label id="vnCfgSkipUnreadLbl" for="vnCfgSkipUnread">未読テキストもスキップ</label>
+                <input id="vnCfgSkipUnread" type="checkbox">
+                <span class="vn-cfg-val"></span>
+              </div>
+            </div>
+            <div class="vn-cfg-actions">
+              <button id="vnCfgFsBtn" class="vn-close-btn" type="button" data-pref-sec="display_mode">⛶ フルスクリーン切替</button>
+              <button id="vnCfgResetPersist" class="vn-close-btn" type="button">周回データをリセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnBacklogModal" class="vn-modal hidden" role="dialog" aria-modal="true">
+        <div class="vn-modal-card">
+          <div class="vn-modal-head">
+            <h2 id="vnBacklogModalTitle">バックログ（履歴）</h2>
+            <button class="vn-close-btn" type="button" data-close-modal>閉じる</button>
+          </div>
+          <div class="vn-modal-body">
+            <div id="vnBacklogList" class="vn-backlog-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnAboutModal" class="vn-modal hidden" role="dialog" aria-modal="true">
+        <div class="vn-modal-card">
+          <div class="vn-modal-head">
+            <h2 id="vnAboutModalTitle">作品・操作について</h2>
+            <button class="vn-close-btn" type="button" data-close-modal>閉じる</button>
+          </div>
+          <div class="vn-modal-body">
+            <div id="vnAboutBody" class="vn-backlog-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnEndModal" class="vn-modal hidden" role="dialog" aria-modal="true">
+        <div class="vn-modal-card">
+          <div class="vn-modal-head">
+            <h2>FIN</h2>
+          </div>
+          <div class="vn-modal-body">
+            <p id="vnEndThanks" class="vn-backlog-text">プレイしていただきありがとうございました。</p>
+            <div class="vn-cfg-actions">
+              <button id="vnEndTitleBtn" class="vn-title-btn primary" type="button">タイトルへ戻る</button>
+              <button id="vnEndReplayBtn" class="vn-title-btn" type="button">最初からもう一度遊ぶ</button>
+              <button id="vnEndQuitBtn" class="vn-title-btn" type="button">⏻ ゲーム終了</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnQuitScreen" class="vn-modal hidden" role="dialog" aria-modal="true">
+        <div class="vn-modal-card">
+          <div class="vn-modal-head">
+            <h2 id="vnQuitTitle">ゲームを終了しました</h2>
+          </div>
+          <div class="vn-modal-body">
+            <p id="vnQuitBody" class="vn-backlog-text">プレイしていただきありがとうございました。このブラウザのタブ（またはウィンドウ）を閉じて終了してください。</p>
+            <div class="vn-cfg-actions">
+              <button id="vnQuitReturnBtn" class="vn-title-btn primary" type="button">↩ タイトルへ戻る</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vnToast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <script src="story_data.js"></script>
+  <script src="adv_engine.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
